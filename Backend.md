@@ -18,6 +18,8 @@ A chat app needs several services, like messaging, users, etc. Each of these can
   2. Service: Define business logic like `sendMessage`
   3. Entity: Defines a persistable, queryable Java object, like `User`, `Message`, etc.
   4. Repository: An interface derived from `JpaRepository` and wrapped around an Entity to provide methods for CRUD on the entity.
+  5. DTO: Data Transfer Object refers to a Java class/record which is serialized/deserialized as POST content body payload.
+  6. Config: SecurityConfig allows which URL types are allowed. E.g.: excluding `/h2-console/**` from CSRF check.
 - **Spring MVC**: Framework build on top of Spring for providing Model, View and Controller architecture to web apps. We won't be using this - only Spring Boot.
 - **JPA**: Java Persistence API is a specification for implementing ORM.
 - **ORM**: Object Relational Mapping is a way to convert data between Java and Relational Database via object. It allows for direct manipulation of database directly via Java object.

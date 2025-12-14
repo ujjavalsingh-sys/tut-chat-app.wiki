@@ -5,8 +5,6 @@ A chat app needs several services, like messaging, users, etc. Each of these can
 2. `chat-service`, `user-service`, etc: Create child Maven Modules for each microservice.
 3. `ChatServiceApplication`, `UserServiceApplication`: Sprint Boot applications.
 
-![java-service-class-diagram.jpg](https://github.com/ujjavalsingh-sys/tut-chat-app/blob/main/assets/java-service-class-diagram.jpg)
-
 # Spring Terminology
 - **Spring**: Java framework for build enterprise grade applications.
 - **Spring Boot**: Framework built on top of Spring to reduce lots of boilerplate code by providing - 
@@ -14,6 +12,18 @@ A chat app needs several services, like messaging, users, etc. Each of these can
   2. Easy REST Endpoint creation: Annotations like `@RestController`, `@GetMapping`, etc. simplify endpoint definition.
   3. Embedded Tomcat server: This removes need for another server solution.
   4. Easy Deployment: Applications can be packaged as JAR files and deployed to cloud environments.
-  5. Microservice-based architecture: using child modules for creating independent, modular services. Modularity comes via layers like Controller, Service, Repository, Entity and Database segregation.
+  5. Microservice-based architecture: using child modules for creating independent, modular services. 
+- **Spring Boot layers** - 
+  1. Controller: Define REST endpoints like "/api/messages"
+  2. Service: Define business logic like `sendMessage`
+  3. Entity: Defines a persistable, queryable Java object, like `User`, `Message`, etc.
+  4. Repository: An interface derived from `JpaRepository` and wrapped around an Entity to provide methods for CRUD on the entity.
+- **Spring MVC**: Framework build on top of Spring for providing Model, View and Controller architecture to web apps. We won't be using this - only Spring Boot.
+- **JPA**: Java Persistence API is a specification for implementing ORM.
+- **ORM**: Object Relational Mapping is a way to convert data between Java and Relational Database via object. It allows for direct manipulation of database directly via Java object.
+- **Hibernate**: Framework implementing JPA to provide ORM support.
+- **h2**: In-memory database; it is not persisted once server shuts down, but allows for quick development.
+- **Maven**: A build automation tool for Java, specially dependency management (via `pom.xml`).
 
-- **Spring MVC**: Framework build on top of Spring for providing model, view and controller architecture to web apps. We won't be using this - only Spring Boot.
+![java-service-class-diagram.jpg](https://github.com/ujjavalsingh-sys/tut-chat-app/blob/main/assets/java-service-class-diagram.jpg)
+
